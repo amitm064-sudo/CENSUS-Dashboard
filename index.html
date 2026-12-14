@@ -63,9 +63,7 @@ function parseWorkbook(buf){
  let hi=aoa.findIndex(row=>row.some(v=>norm(v)==='block')&&row.some(v=>norm(v)==='village name'));
  if(hi<0)throw new Error('Header row mein BLOCK aur Village Name columns nahi mile.');
  const headers=aoa[hi].map(norm);
- const completionCols=headers.map((h,i)=>({h,i,match:h.match(/^hh complete\s+(\d{1,2})-(\d{1,2})-(\d{2,4})$/)})).filter(x=>x.match);
- const dateValue=x=>{if(!x.match)return -1;let d=+x.match[1],m=+x.match[2],y=+x.match[3];if(y<100)y+=2000;return new Date(y,m-1,d).getTime()};
- completionCols.sort((a,b)=>dateValue(a)-dateValue(b));
+ const completionCols=headers.map((h,i)=>({h,i})).filter(x=>x.h.startsWith('hh complete'));
  const latestCompletion=completionCols.length?completionCols[completionCols.length-1]:null;
  const previousCompletion=completionCols.length>1?completionCols[completionCols.length-2]:null;
  const ix={
