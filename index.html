@@ -68,7 +68,7 @@ function parseWorkbook(buf){
  const latestDated=datedCompletionCols.length?datedCompletionCols[datedCompletionCols.length-1]:null;
  const latestSnapshot=completedSnapshotCols.length?completedSnapshotCols[completedSnapshotCols.length-1]:null;
  const latestCompletion=latestSnapshot||latestDated;
- const previousCompletion=latestDated;
+ const previousCompletion=datedCompletionCols.length>1?datedCompletionCols[datedCompletionCols.length-2]:null;
  const pctCol=findCol(headers,['hh completion %','percentage']);
  const ix={
  block:findCol(headers,['block']),village:findCol(headers,['village name']),
