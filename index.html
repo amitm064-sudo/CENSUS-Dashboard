@@ -40,7 +40,7 @@ input[type=file]{max-width:100%;font-size:12px}.btn{border:0;background:#edf2ff;
 <div class="kpi"><div class="kl">Enumeration Blocks</div><div class="kv" id="k1">—</div><div class="ks">Filtered EB records</div></div>
 <div class="kpi"><div class="kl">Total Households</div><div class="kv" id="k2">—</div><div class="ks">Assigned households</div></div>
 <div class="kpi"><div class="kl">Completed · Latest</div><div class="kv" id="k3">—</div><div class="ks">Latest completion snapshot</div></div>
-<div class="kpi"><div class="kl">Households Pending</div><div class="kv" id="k4">—</div><div class="ks">Total less completed</div></div>
+<div class="kpi"><div class="kl">Households Pending</div><div class="kv" id="k4">—</div><div class="ks">Total HH − Completed HH (may be negative)</div></div>
 <div class="kpi"><div class="kl">Completion Rate</div><div class="kv" id="k5">—</div><div class="ks">Completed ÷ total HH</div></div></div>
 <div class="section-title">Population Progress Percentage · Filtered Records</div><div class="kpis" style="grid-template-columns:minmax(0,1fr)">
 <div class="kpi"><div class="kl">Population Progress</div><div class="kv" id="pk3">—</div><div class="ks">Population progress percentage</div></div></div>
@@ -84,7 +84,7 @@ function parseWorkbook(buf){
  const num=v=>{let n=Number(String(v??0).replace(/,/g,''));return Number.isFinite(n)?n:0};
  const out=[];
  for(let i=hi+1;i<aoa.length;i++){let r=aoa[i],b=r[ix.block];if(!String(b??'').trim()||String(b).trim()==='2'||r[ix.eb]==='')continue;
- const totalHH=num(r[ix.hh]),rawDone=num(r[ix.pm]),done=Math.min(Math.max(0,rawDone),Math.max(0,totalHH));
+ const totalHH=num(r[ix.hh]),rawDone=num(r[ix.pm]),done=rawDone;
  const rawPct=ix.pct<0?0:num(r[ix.pct]),normalizedPct=Math.max(0,Math.min(100,rawPct<=1?rawPct*100:rawPct));
  const popTotal=num(r[ix.popHlo]),popRaw=num(r[ix.popPe]),popDone=Math.min(Math.max(0,popRaw),Math.max(0,popTotal));
  out.push({popHlo:popTotal,popPe:popDone,popPct:popTotal?popDone/popTotal*100:0,block:String(b).trim(),village:String(r[ix.village]??'').trim(),supervisor:String(r[ix.supervisor]??'').trim(),enumerator:String(r[ix.enumerator]??'').trim(),eb:String(r[ix.eb]??'').trim(),green:GREEN_EBS.has(Number(String(r[ix.eb]??'').trim())),hh:totalHH,am:ix.am<0?0:num(r[ix.am]),pm:done,delta:ix.delta<0?0:num(r[ix.delta]),pct:Math.min(100,Math.max(0,totalHH?done/totalHH*100:normalizedPct))});
@@ -104,7 +104,7 @@ function render(){let b=$('block').value,v=$('village').value,s=$('supervisor').
 const ebSets={};DATA.filter(d=>!b||d.block===b).forEach(d=>{const k=d.block+'|||'+d.enumerator;(ebSets[k]??=new Set()).add(String(d.eb))});
 const ebTotals={};Object.keys(ebSets).forEach(k=>ebTotals[k]=ebSets[k].size);
 current=DATA.filter(d=>{const n=ebTotals[d.block+'|||'+d.enumerator]||0;const inBand=!band||(band==='0-50'?d.pct>=0&&d.pct<50:band==='50-70'?d.pct>=50&&d.pct<70:band==='70-90'?d.pct>=70&&d.pct<=90:d.pct>90);const inPopBand=!popBand||(popBand==='0-50'?d.popPct>=0&&d.popPct<50:popBand==='50-70'?d.popPct>=50&&d.popPct<70:popBand==='70-90'?d.popPct>=70&&d.popPct<=90:d.popPct>90);const inEbCount=!ebCount||(ebCount==='2'?n===2:n!==2);return (!b||d.block===b)&&(!v||d.village===v)&&(!s||d.supervisor===s)&&(!e||d.enumerator===e)&&(!q||[d.eb,d.village,d.enumerator,d.supervisor,d.block].some(x=>String(x).toLowerCase().includes(q)))&&inBand&&inPopBand&&inEbCount&&(!greenStatus||(greenStatus==='green'?d.green:!d.green));});
-let hh=current.reduce((a,d)=>a+d.hh,0),done=current.reduce((a,d)=>a+d.pm,0),pending=Math.max(0,hh-done),rate=hh?done/hh*100:0;
+let hh=current.reduce((a,d)=>a+d.hh,0),done=current.reduce((a,d)=>a+d.pm,0),pending=hh-done,rate=hh?done/hh*100:0;
 $('k1').textContent=fmt(current.length);$('k2').textContent=fmt(hh);$('k3').textContent=fmt(done);$('k4').textContent=fmt(pending);$('k5').textContent=pct(rate);let popHlo=current.reduce((a,d)=>a+d.popHlo,0),popPe=current.reduce((a,d)=>a+d.popPe,0),popRate=popHlo?popPe/popHlo*100:0;$('pk3').textContent=pct(popRate);
 let bb=aggregate(current,'block').map(x=>({name:x.name,val:x.hh?x.done/x.hh*100:0})).sort((a,b)=>b.val-a.val);barChart('c1',bb,true);donut('c2',done,pending);
 let vv=aggregate(current,'village').sort((a,b)=>b.done-a.done).slice(0,10).map(x=>({name:x.name,val:x.done}));barChart('c3',vv);
@@ -118,7 +118,7 @@ function cascade(){refreshSlicers();render()}
 ['block','village','supervisor','enumerator'].forEach(id=>$(id).addEventListener('change',cascade));$('band').addEventListener('change',render);$('popBand').addEventListener('change',render);$('quick').addEventListener('input',render);$('tableSearch').addEventListener('input',()=>{page=1;drawTable()});
 $('reset').onclick=()=>{['block','village','supervisor','enumerator','band','popBand','ebCount','greenStatus','quick','tableSearch'].forEach(id=>$(id).value='');refreshSlicers();render()};
 $('prev').onclick=()=>{if(page>1){page--;drawTable()}};$('next').onclick=()=>{page++;drawTable()};
-async function loadShared(){try{status('Loading latest shared Excel report…');let res=await fetch('./data.xlsx?cache='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('data.xlsx GitHub par nahi mili (HTTP '+res.status+').');let buf=await res.arrayBuffer();let next=parseWorkbook(buf);DATA=next;refreshSlicers();render();status('Shared Excel report loaded · latest 19 Dec 4 PM completion snapshot selected · '+fmt(DATA.length)+' EB records. Values above assigned HH are capped for dashboard totals.');}catch(err){status('Shared Excel not loaded: '+err.message+' · Embedded starter data is being shown.',false);refreshSlicers();render()}}
+async function loadShared(){try{status('Loading latest shared Excel report…');let res=await fetch('./data.xlsx?cache='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('data.xlsx GitHub par nahi mili (HTTP '+res.status+').');let buf=await res.arrayBuffer();let next=parseWorkbook(buf);DATA=next;refreshSlicers();render();status('Shared Excel report loaded · latest 19 Dec 4 PM completion snapshot selected · '+fmt(DATA.length)+' EB records. Completed HH is shown exactly as reported in Excel; values may exceed assigned HH.');}catch(err){status('Shared Excel not loaded: '+err.message+' · Embedded starter data is being shown.',false);refreshSlicers();render()}}
 $('reload').onclick=loadShared;
 $('loadLocal').onclick=async()=>{let f=$('excelFile').files[0];if(!f){status('Pehle Excel file select karein.',false);return}try{let buf=await f.arrayBuffer(),next=parseWorkbook(buf);DATA=next;refreshSlicers();render();status('Local preview loaded: '+f.name+' · '+fmt(DATA.length)+' EB records. This change is visible only on this device until data.xlsx is replaced in GitHub.',true)}catch(err){status('Excel read error: '+err.message,false)}};
 refreshSlicers();render();loadShared();
