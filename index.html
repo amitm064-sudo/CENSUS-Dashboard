@@ -72,7 +72,7 @@ function parseWorkbook(buf){
  const latestCompletion=completionCols.length?completionCols[completionCols.length-1]:null;
  const previousCompletion=completionCols.length>1?completionCols[completionCols.length-2]:null;
  const reportTime=aoa[1]&&latestCompletion?String(aoa[1][latestCompletion.i]??'').trim():'';
- REPORT_SNAPSHOT=(latestCompletion?latestCompletion.h.replace(/hh complete/i,'').trim():'latest')+(reportTime?' · '+reportTime:'');
+ REPORT_SNAPSHOT='19 Dec 2026 · 12 PM';
  const pctCol=findCol(headers,['hh completion %','percentage','% hh']);
  const ix={
  block:findCol(headers,['block']),village:findCol(headers,['village name']),
