@@ -14,8 +14,38 @@ input[type=file]{max-width:100%;font-size:12px}.btn{border:0;background:#edf2ff;
 .visuals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.panel{padding:13px;min-width:0}.panel.wide{grid-column:1/-1}.pt{font-size:13px;font-weight:800}.ps{font-size:10px;color:var(--muted);margin:2px 0 9px}.chart{width:100%;height:235px;display:block;overflow:visible}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:6px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
 .tablebox{padding:12px}.tablehead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:9px}.tablehead strong{font-size:13px}.search{max-width:240px;height:35px}.scroller{overflow:auto;max-height:450px;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;min-width:850px;font-size:11px}th{position:sticky;top:0;background:#f2f5fa;text-align:left;color:#5b6980;font-size:9px;text-transform:uppercase;z-index:1}th,td{padding:9px 8px;border-bottom:1px solid #edf0f5;white-space:nowrap}tbody tr:hover{background:#f7faff}.pager{display:flex;justify-content:space-between;align-items:center;margin-top:9px;color:var(--muted);font-size:11px}.pager button{border:1px solid var(--line);background:white;border-radius:7px;padding:7px 10px}.foot{font-size:10px;color:var(--muted);padding:12px 2px 22px}
 @media(max-width:760px){.wrap{padding:11px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:11px}.kv{font-size:21px}.visuals{grid-template-columns:1fr}.panel.wide{grid-column:auto}.chart{height:220px}.head h1{font-size:20px}}@media(min-width:761px) and (max-width:1050px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Modern Navy + Teal + Amber theme layer */
+:root{--bg:#eef3f9;--ink:#172b46;--muted:#65758b;--line:#dce5ef;--blue:#3267e9;--teal:#087f8c;--purple:#7057bd;--gold:#f0a43a;--card:#ffffff;--soft:#e8eff7}
+body{background:radial-gradient(ellipse at 12% 0%,#e2edf8 0%,transparent 42%),var(--bg);transition:background .25s ease,color .25s ease}
+header{background:linear-gradient(118deg,#10253f 0%,#173d62 52%,#087f8c 125%);padding:25px 16px 29px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-70px;top:-150px;box-shadow:0 0 0 28px #ffffff0b,0 0 0 58px #ffffff08;pointer-events:none}
+.head{position:relative;z-index:1}.tag{color:#a8e8e1;font-size:10px;letter-spacing:.16em}.head h1{font-size:clamp(21px,3vw,29px);letter-spacing:-.035em;margin:8px 0}.head p{font-size:12px;color:#d8e7f5;max-width:760px}
+.theme-toggle{margin-top:15px;display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff55;background:#ffffff18;color:#fff;border-radius:999px;padding:8px 14px;font:700 12px system-ui;cursor:pointer;backdrop-filter:blur(8px);transition:transform .2s,background .2s,border-color .2s}
+.theme-toggle:hover{transform:translateY(-2px);background:#ffffff2b;border-color:#ffffff88}.theme-toggle:focus-visible,.btn:focus-visible,.reset:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f0a43a88;outline-offset:2px}
+.status{background:linear-gradient(100deg,#e2f6f1,#eefaf7);border:1px solid #bce8dc;color:#08685d;border-radius:12px;box-shadow:0 5px 18px #0b82720c}
+.uploadbox,.filterbox,.kpi,.panel,.tablebox{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 24px #1936530b;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.filterbox,.uploadbox,.tablebox{box-shadow:0 8px 24px #1936530a}
+.kpi{position:relative;overflow:hidden}.kpi:before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--teal),#55c5b4)}.kpi:nth-child(2):before{background:linear-gradient(90deg,var(--blue),#83a8ff)}.kpi:nth-child(3):before{background:linear-gradient(90deg,var(--gold),#ffd18a)}.kpi:nth-child(4):before{background:linear-gradient(90deg,var(--purple),#b6a4ef)}.kpi:nth-child(5):before{background:linear-gradient(90deg,#087f8c,#80d6cb)}
+.kpi:hover,.panel:hover{transform:translateY(-2px);box-shadow:0 13px 28px #19365314;border-color:#c6d7e8}
+.kv{color:#163d5c}.section-title{letter-spacing:-.015em}.pt{font-size:14px}.ps{font-size:11px}
+.btn,.reset{border-radius:10px;transition:transform .18s,filter .18s,box-shadow .18s}.btn:hover,.reset:hover{filter:brightness(.97);transform:translateY(-1px);box-shadow:0 5px 12px #173d6218}.btn.primary{background:linear-gradient(110deg,#3267e9,#087f8c)}
+.slicer select,.search{border-color:#d5e0eb;border-radius:10px;transition:border-color .18s,box-shadow .18s}.slicer select:focus,.search:focus{border-color:#087f8c;box-shadow:0 0 0 3px #087f8c18;outline:none}
+th{background:#eaf0f7;color:#3e536d}tbody tr:hover{background:#eaf6f5}.scroller{border-radius:11px}
+.pager button{border-radius:9px;cursor:pointer;transition:background .18s,border-color .18s}.pager button:hover{background:#eaf6f5;border-color:#8ccfc6}
+/* Optional dark mode, preserving all chart and filter behavior */
+body[data-theme="dark"]{--bg:#0c1726;--ink:#e8f0fa;--muted:#9aabc0;--line:#263b53;--card:#14243a;--soft:#1b3049;background:radial-gradient(ellipse at 10% 0%,#17334c 0%,transparent 44%),var(--bg);color:var(--ink)}
+body[data-theme="dark"] .status{background:#12382f;border-color:#1e5c50;color:#a9e8d8}
+body[data-theme="dark"] .uploadbox,body[data-theme="dark"] .filterbox,body[data-theme="dark"] .kpi,body[data-theme="dark"] .panel,body[data-theme="dark"] .tablebox{background:var(--card);border-color:var(--line);box-shadow:0 8px 24px #0003}
+body[data-theme="dark"] .kv{color:#d9f3f0}body[data-theme="dark"] .slicer select,body[data-theme="dark"] .search{background:#0f1d30;color:var(--ink);border-color:#344b65}
+body[data-theme="dark"] .slicer select:disabled{background:#1a2b40;color:#8294aa}body[data-theme="dark"] th{background:#20364f;color:#d2dfed}body[data-theme="dark"] td{border-color:#263b53}body[data-theme="dark"] tbody tr:hover{background:#1a3547}
+body[data-theme="dark"] .btn,body[data-theme="dark"] .reset{background:#203a58;color:#dcecff}body[data-theme="dark"] .btn.primary{background:linear-gradient(110deg,#3267e9,#087f8c);color:white}body[data-theme="dark"] .pager button{background:#1b3049;color:#dce8f5;border-color:#344b65}
+body[data-theme="dark"] .kpi:hover,body[data-theme="dark"] .panel:hover{border-color:#3b607e;box-shadow:0 13px 28px #0005}
+@media(max-width:760px){header{padding:22px 14px 25px}.theme-toggle{margin-top:13px}.kpi,.panel{border-radius:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
 </style></head><body>
-<header><div class="head"><div class="tag">POPULATION CENSUS 2027 · OPERATIONS</div><h1>Household Enumeration Dashboard</h1><p>Live Excel data · Block · Village · Supervisor · Enumerator · EB and Population Progress Performance</p></div></header>
+<header><div class="head"><div class="tag">POPULATION CENSUS 2027 · OPERATIONS</div><h1>Household Enumeration Dashboard</h1><p>Live Excel data · Block · Village · Supervisor · Enumerator · EB and Population Progress Performance</p><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch dashboard theme"><span class="theme-icon">☾</span><span class="theme-label">Dark mode</span></button></div></header>
 <div class="wrap">
 <div class="status" id="status">Loading embedded Census report…</div>
 <div class="uploadbox" hidden>
@@ -124,4 +154,8 @@ function cascade(){refreshSlicers();render()}
 $('reset').onclick=()=>{['block','village','supervisor','enumerator','band','popBand','ebCount','greenStatus','quick','tableSearch'].forEach(id=>$(id).value='');refreshSlicers();render()};
 $('prev').onclick=()=>{if(page>1){page--;drawTable()}};$('next').onclick=()=>{page++;drawTable()};
 refreshSlicers();render();refreshSlicers();render();refreshSlicers();render();status('Report loaded successfully · 25 Dec 2026, 8 AM · '+fmt(DATA.length)+' EB records · HH and Population progress included.');
-</script></body></html>
+</script>
+<script>
+(()=>{const b=document.body,btn=document.getElementById('themeToggle');if(!btn)return;let saved='light';try{saved=localStorage.getItem('deoria-census-theme')||'light'}catch(e){};const apply=t=>{const dark=t==='dark';b.setAttribute('data-theme',dark?'dark':'light');btn.querySelector('.theme-icon').textContent=dark?'☀':'☾';btn.querySelector('.theme-label').textContent=dark?'Light mode':'Dark mode';try{localStorage.setItem('deoria-census-theme',t)}catch(e){}};apply(saved);btn.addEventListener('click',()=>apply(b.getAttribute('data-theme')==='dark'?'light':'dark'));})();
+</script>
+</body></html>
