@@ -154,7 +154,7 @@ function cascade(){refreshSlicers();render()}
 ['block','village','supervisor','enumerator'].forEach(id=>$(id).addEventListener('change',cascade));$('band').addEventListener('change',render);$('popBand').addEventListener('change',render);$('quick').addEventListener('input',render);$('tableSearch').addEventListener('input',()=>{page=1;drawTable()});
 $('reset').onclick=()=>{['block','village','supervisor','enumerator','band','popBand','ebCount','greenStatus','quick','tableSearch'].forEach(id=>$(id).value='');refreshSlicers();render()};
 $('prev').onclick=()=>{if(page>1){page--;drawTable()}};$('next').onclick=()=>{page++;drawTable()};
-refreshSlicers();render();refreshSlicers();render();refreshSlicers();render();status('Report loaded successfully · 27 Dec 2026, 8 AM · '+fmt(DATA.length)+' EB records · HH and Population progress included.');
+refreshSlicers();render();refreshSlicers();render();refreshSlicers();render();status('Report loaded successfully · 27 Dec 2026, 12 PM · '+fmt(DATA.length)+' EB records · HH and Population progress included.');
 </script>
 <script>
 (()=>{const b=document.body,btn=document.getElementById('themeToggle');if(!btn)return;let saved='light';try{saved=localStorage.getItem('deoria-census-theme')||'light'}catch(e){};const apply=t=>{const dark=t==='dark';b.setAttribute('data-theme',dark?'dark':'light');btn.querySelector('.theme-icon').textContent=dark?'☀':'☾';btn.querySelector('.theme-label').textContent=dark?'Light mode':'Dark mode';try{localStorage.setItem('deoria-census-theme',t)}catch(e){}};apply(saved);btn.addEventListener('click',()=>apply(b.getAttribute('data-theme')==='dark'?'light':'dark'));})();
